@@ -38,28 +38,36 @@ DELETE /tasks/:id eliminar tarea
 
 ## API de tareas
 
-* **URL exacta:** `https://jsonplaceholder.typicode.com/todos?userId=2`
-* **Parámetro de filtro:** `userId = 2` (configurado como constante en `TaskApiService`).
-* **Campos que entrega la API:** `id` (entero), `userId` (entero), `title` (texto) y `completed` (booleano, mapeado a `isCompleted`).
-* **Valores por defecto completados por TaskFlow:** Como JSONPlaceholder no devuelve descripción ni prioridad, `Task.fromJson` asigna `'Sin descripción (API)'` y `'Sin prioridad (API)'`.
-* **Persistencia actual:** Marcar una tarea como completada o pendiente modifica únicamente la copia en memoria dentro de `RemoteTaskRepository`; al reiniciar la aplicación, los datos vuelven al estado original devuelto por la API.
+- **URL exacta:** `https://jsonplaceholder.typicode.com/todos?userId=2`
+- **Parámetro de filtro:** `userId = 2` (configurado como constante en `TaskApiService`).
+- **Campos que entrega la API:** `id` (entero), `userId` (entero), `title` (texto) y `completed` (booleano, mapeado a `isCompleted`).
+- **Valores por defecto completados por TaskFlow:** Como JSONPlaceholder no devuelve descripción ni prioridad, `Task.fromJson` asigna `'Sin descripción (API)'` y `'Sin prioridad (API)'`.
+- **Persistencia actual:** Marcar una tarea como completada o pendiente modifica únicamente la copia en memoria dentro de `RemoteTaskRepository`; al reiniciar la aplicación, los datos vuelven al estado original devuelto por la API.
 
 
 ## Estados de la lista remota (Sesión 8)
 
 La pantalla principal (`TaskListScreen`) distingue cuatro estados gestionados desde `TasksViewModel`:
 
-* **Carga (`isLoading`):** Se muestra un `CircularProgressIndicator` mientras la petición HTTP está en curso; se comprobó al iniciar la app y al pulsar el botón de recarga.
-* **Éxito (`tasks` con elementos):** Muestra el listado de tareas del usuario `userId = 2` con soporte para actualizar desde el `AppBar` o deslizando hacia abajo (`RefreshIndicator`).
-* **Vacío (`isEmpty`):** Se provocó cambiando temporalmente `userId` a `9999` en `TaskApiService`. La API responde con `[]` (HTTP 200) y la interfaz muestra el mensaje *"Todavía no hay tareas para mostrar."* junto al botón **Actualizar**.
-* **Error (`errorMessage`):** Se provocó desconectando el acceso a red (modo *Offline* / sin conexión) y pulsando el botón de recarga. La interfaz muestra el mensaje de error y el botón **Reintentar**, que al restaurar la conexión vuelve a cargar la lista sin reiniciar la aplicación.
+- **Carga (`isLoading`):** Se muestra un `CircularProgressIndicator` mientras la petición HTTP está en curso; se comprobó al iniciar la app y al pulsar el botón de recarga.
+- **Éxito (`tasks` con elementos):** Muestra el listado de tareas del usuario `userId = 2` con soporte para actualizar desde el `AppBar` o deslizando hacia abajo (`RefreshIndicator`).
+- **Vacío (`isEmpty`):** Se provocó cambiando temporalmente `userId` a `9999` en `TaskApiService`. La API responde con `[]` (HTTP 200) y la interfaz muestra el mensaje *"Todavía no hay tareas para mostrar."* junto al botón **Actualizar**.
+- **Error (`errorMessage`):** Se provocó desconectando el acceso a red (modo *Offline* / sin conexión) y pulsando el botón de recarga. La interfaz muestra el mensaje de error y el botón **Reintentar**, que al restaurar la conexión vuelve a cargar la lista sin reiniciar la aplicación.
 
 
 ## Operaciones CRUD (Sesión 10)
 
 TaskFlow ejecuta las operaciones de escritura contra JSONPlaceholder mediante Dio:
 
-* **Crear (`POST /todos`):** Desde el formulario `/new`, agrega la nueva tarea al final de la lista tras confirmar la respuesta HTTP.
-* **Editar (`PATCH /todos/:id`):** Desde el detalle de una tarea, permite modificar el título mediante un diálogo y actualiza la vista tras la respuesta.
-* **Eliminar (`DELETE /todos/:id`):** Solicita confirmación mediante un `AlertDialog` antes de enviar la petición y remover la tarea de la lista.
-* **Limitación de la API:** JSONPlaceholder simula las escrituras (responde con códigos HTTP exitosos), pero no persiste los cambios en su servidor; al recargar o reiniciar la aplicación, la lista vuelve a los datos originales del `userId = 2`.
+- **Crear (`POST /todos`):** Desde el formulario `/new`, agrega la nueva tarea al final de la lista tras confirmar la respuesta HTTP.
+- **Editar (`PATCH /todos/:id`):** Desde el detalle de una tarea, permite modificar el título mediante un diálogo y actualiza la vista tras la respuesta.
+- **Eliminar (`DELETE /todos/:id`):** Solicita confirmación mediante un `AlertDialog` antes de enviar la petición y remover la tarea de la lista.
+- **Limitación de la API:** JSONPlaceholder simula las escrituras (responde con códigos HTTP exitosos), pero no persiste los cambios en su servidor; al recargar o reiniciar la aplicación, la lista vuelve a los datos originales del `userId = 2`.
+
+
+## Preferencias locales (Sesión 13)
+
+TaskFlow utiliza `SharedPreferencesAsync` (a través de `UserPreferences`) para conservar localmente el nombre mostrado del usuario bajo la clave `user_name` (con valor inicial `'Estudiante'`).
+
+- **Acceso:** Desde el botón de engranaje (**Configuración**) en el `AppBar` de la pantalla principal (`/settings`).
+- **Alcance y seguridad:** Es únicamente una preferencia local de interfaz y **no representa una sesión autenticada** ni almacena credenciales, contraseñas o tokens de acceso.
