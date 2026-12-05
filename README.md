@@ -71,3 +71,12 @@ TaskFlow utiliza `SharedPreferencesAsync` (a través de `UserPreferences`) para 
 
 - **Acceso:** Desde el botón de engranaje (**Configuración**) en el `AppBar` de la pantalla principal (`/settings`).
 - **Alcance y seguridad:** Es únicamente una preferencia local de interfaz y **no representa una sesión autenticada** ni almacena credenciales, contraseñas o tokens de acceso.
+
+## Búsqueda, filtros y accesibilidad (Sesión 14)
+
+TaskFlow permite buscar tareas y filtrarlas sin alterar la colección original cargada en `TasksViewModel`:
+
+- **Búsqueda y filtro derivado (`visibleTasks`):** Filtra por título ignorando mayúsculas/minúsculas (`query`) y permite restringir únicamente a tareas no completadas (`onlyPending`), calculando la lista visible desde `_tasks` sin borrar datos del repositorio.
+- **Controles de búsqueda (`TaskSearchControls`):** Mantiene un `TextEditingController` propio en un `StatefulWidget` para conservar el foco del cursor mientras se escribe, incluye botón para limpiar el texto, interruptor **Solo pendientes** y acción **Limpiar filtros** para restaurar todos los resultados.
+- **Sin coincidencias (`No hay resultados para estos filtros.`):** Distingue cuando un filtro no arroja tareas frente al estado vacío general de la API (`isEmpty`).
+- **Accesibilidad:** Añade `tooltip` en los botones de icono (`Actualizar tareas`, `Configuración` y borrar búsqueda) y `semanticLabel` en el indicador de estado de cada tarea (`Tarea completada` / `Tarea pendiente`), conservando iconos y textos descriptivos además del color.
