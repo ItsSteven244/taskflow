@@ -80,3 +80,21 @@ TaskFlow permite buscar tareas y filtrarlas sin alterar la colección original c
 - **Controles de búsqueda (`TaskSearchControls`):** Mantiene un `TextEditingController` propio en un `StatefulWidget` para conservar el foco del cursor mientras se escribe, incluye botón para limpiar el texto, interruptor **Solo pendientes** y acción **Limpiar filtros** para restaurar todos los resultados.
 - **Sin coincidencias (`No hay resultados para estos filtros.`):** Distingue cuando un filtro no arroja tareas frente al estado vacío general de la API (`isEmpty`).
 - **Accesibilidad:** Añade `tooltip` en los botones de icono (`Actualizar tareas`, `Configuración` y borrar búsqueda) y `semanticLabel` en el indicador de estado de cada tarea (`Tarea completada` / `Tarea pendiente`), conservando iconos y textos descriptivos además del color.
+
+## TaskFlow (Sesión 15)
+## Requisitos
+
+Para instalar y ejecutar el proyecto en un entorno local se requiere:
+
+- **Flutter SDK** (`>= 3.x`, con Dart SDK incluido).
+- **Android SDK** (API 34 o superior) con un emulador Android configurado o un dispositivo físico con depuración USB habilitada (opcionalmente **Google Chrome** para ejecución web).
+- Conexión a internet para consultar la API REST de prueba (`jsonplaceholder.typicode.com`).
+
+---
+
+## Instalación
+
+1. Clona el repositorio e ingresa a la carpeta raíz del proyecto:
+   ```bash
+   git clone https://github.com/ItsSteven244/taskflow.git
+   cd taskflow

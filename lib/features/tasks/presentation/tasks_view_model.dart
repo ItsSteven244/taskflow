@@ -93,7 +93,6 @@ class TasksViewModel extends ChangeNotifier {
     isSaving = true;
     notifyListeners();
     try {
-      await Future.delayed(const Duration(seconds: 3)); // TEMPORAL para captura
       final created = await _repository.createTask(
         title,
         description,
